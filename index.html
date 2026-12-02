@@ -2,181 +2,202 @@
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rehan Zuberi</title>
-<meta name="description" content="Rehan Zuberi: PhD student at the CRUK Cambridge Institute. Machine learning on pathology slides, pathology reports and copy number.">
-<meta property="og:title" content="Rehan Zuberi"><meta property="og:description" content="Machine learning for pathology slides, reports and copy number.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ctext x='16' y='22' font-family='Georgia' font-weight='700' font-size='16' fill='%23fbfaf6' text-anchor='middle'%3ERZ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Rehan Zuberi, PhD student at the CRUK Cambridge Institute. Machine learning on H&E slides, pathology reports and copy number in Barrett's oesophagus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='21' font-family='Menlo,monospace' font-size='13' fill='%23fff' text-anchor='middle'%3Erz%3C/text%3E%3C/svg%3E">
 <style>
-:root {
-  --paper:#fbfaf6; --ink:#141414; --soft:#57534b; --hair:#d6d1c6; --tint:#f1eee6; --pour:#1d5a85;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Cambria,Georgia,serif;
-  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
-}
+:root { --bg:#fcfcfa; --fg:#151515; --mute:#666; --rule:#dedbd3; --code:#f3f2ee; --link:#0b5cad;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; }
 * { box-sizing:border-box; }
-body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 var(--sans); }
-a { color:var(--pour); text-underline-offset:3px; }
-h1 { font:700 clamp(30px,5vw,46px)/1.08 var(--serif); letter-spacing:-.015em; margin:0 0 14px; text-wrap:balance; }
-h2 { font:700 24px/1.2 var(--serif); margin:36px 0 6px; padding-top:10px; border-top:3px solid var(--ink); }
-.kicker { font:700 12px/1.3 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--soft); margin:0 0 8px; }
-.deck { font:400 20px/1.45 var(--serif); margin:0 0 22px; max-width:40em; }
-.soft { color:var(--soft); }
-.tag { display:inline-block; font-size:13px; padding:2px 8px; border-radius:99px; border:1px solid currentColor; color:var(--soft); margin-left:8px; vertical-align:middle; white-space:nowrap; letter-spacing:0; text-transform:none; font-weight:400; }
-.stats { display:flex; flex-wrap:wrap; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); margin:0 0 22px; }
-.stat { flex:1 1 150px; padding:14px 16px 12px 0; }
-.stat + .stat { border-left:1px solid var(--hair); padding-left:16px; }
-.stat b { display:block; font:700 clamp(26px,4vw,36px)/1.05 var(--serif); font-variant-numeric:tabular-nums; }
-.stat span { font-size:14px; color:var(--soft); }
-.btn { display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper); border:2px solid var(--ink); border-radius:2px; padding:11px 18px; font:700 15px/1 var(--sans); text-decoration:none; margin:0 8px 8px 0; }
-.btn.ghost { background:transparent; color:var(--ink); }
-@media (hover:hover){ .btn:hover{background:#000} .btn.ghost:hover{background:var(--tint)} }
-.tl { list-style:none; padding:0; margin:0; }
-.tl li { display:grid; grid-template-columns:110px 1fr; gap:12px; padding:9px 0; border-bottom:1px solid var(--hair); font-size:15px; }
-.tl li > span:first-child { color:var(--soft); font-variant-numeric:tabular-nums; }
-
-.wrap { display:grid; grid-template-columns:280px minmax(0,1fr); min-height:100dvh; }
-aside { border-right:1px solid var(--ink); border-top:5px solid var(--ink); padding:28px 22px; position:sticky; top:0; height:100dvh; overflow:auto; }
-.brand { font:700 24px/1.1 var(--serif); color:var(--ink); text-decoration:none; display:block; }
-.brand small { display:block; font:400 12px/1.4 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--soft); margin-top:6px; }
-aside h3 { font:700 12px/1.3 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:var(--soft); margin:26px 0 6px; padding-top:8px; border-top:3px solid var(--ink); }
-aside a.it { display:block; color:var(--ink); text-decoration:none; font:15px/1.3 var(--serif); padding:7px 0 7px 12px; border-left:3px solid transparent; margin-left:-12px; }
-aside a.it[aria-current] { border-left-color:var(--ink); font-weight:700; background:var(--tint); }
-@media (hover:hover){ aside a.it:hover{ background:var(--tint); } }
-main { padding:48px clamp(20px,5vw,72px) 80px; max-width:900px; }
+body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--sans); }
+a { color:var(--link); text-underline-offset:2px; }
+.wrap { display:grid; grid-template-columns:250px minmax(0,1fr); min-height:100dvh; }
+aside { border-right:1px solid var(--rule); padding:32px 20px; position:sticky; top:0; height:100dvh; overflow:auto; font:13px/1.45 var(--mono); }
+.me { display:block; color:var(--fg); text-decoration:none; font:600 17px/1.3 var(--sans); }
+.me span { display:block; color:var(--mute); font:12px/1.4 var(--mono); margin-top:4px; }
+aside h3 { font:600 11px var(--mono); color:var(--mute); text-transform:lowercase; margin:26px 0 6px; }
+aside h3::before { content:"// "; }
+aside a.it { display:grid; grid-template-columns:38px 1fr; color:var(--fg); text-decoration:none; padding:4px 6px; margin:0 -6px; border-radius:3px; }
+aside a.it i { font-style:normal; color:var(--mute); }
+aside a.it[aria-current] { background:var(--fg); color:var(--bg); }
+aside a.it[aria-current] i { color:#bbb; }
+@media (hover:hover){ aside a.it:not([aria-current]):hover { background:var(--code); } }
+main { padding:44px clamp(20px,5vw,64px) 80px; max-width:820px; }
 main:focus { outline:none; }
-.pager { display:flex; justify-content:space-between; gap:16px; margin-top:48px; padding-top:12px; border-top:1px solid var(--ink); font-size:15px; }
-.pager a { color:var(--ink); text-decoration:none; } .pager a b { display:block; font:700 18px var(--serif); }
-.draftnote { background:#fff3c4; padding:6px 10px; font-size:14px; margin-bottom:18px; }
+h1 { font:650 27px/1.25 var(--sans); letter-spacing:-.01em; margin:0 0 8px; }
+h2 { font:600 13px var(--mono); color:var(--mute); margin:36px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+.meta { font:13px/1.5 var(--mono); color:var(--mute); margin:0 0 6px; }
+.meta b { color:var(--fg); font-weight:600; }
+.links { font:13px var(--mono); margin:10px 0 24px; }
+.links a { margin-right:14px; }
+.links a::before { content:"["; color:var(--mute); } .links a::after { content:"]"; color:var(--mute); }
+p { margin:0 0 14px; }
+pre { background:var(--code); border:1px solid var(--rule); padding:14px 16px; font:12.5px/1.55 var(--mono); overflow-x:auto; margin:0 0 18px; }
+table { border-collapse:collapse; width:100%; font-size:14px; margin:0 0 18px; }
+th, td { text-align:left; padding:6px 10px 6px 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+th { font:600 12px var(--mono); color:var(--mute); }
+td.n { font-family:var(--mono); white-space:nowrap; }
+.abstract { border-left:3px solid var(--fg); padding:2px 0 2px 16px; margin:0 0 18px; font-size:15px; }
+figure { margin:0 0 26px; }
+figure img { width:100%; height:auto; border:1px solid var(--rule); background:#fff; display:block; }
+figcaption { font-size:13.5px; color:var(--mute); margin-top:8px; line-height:1.5; }
+figcaption b { color:var(--fg); }
+ul.plain { padding-left:18px; margin:0 0 14px; } ul.plain li { margin-bottom:4px; }
+.pubs li { margin-bottom:10px; }
+.note { font:12px var(--mono); background:#fff4c2; padding:6px 10px; margin-bottom:18px; }
+.pager { display:flex; justify-content:space-between; gap:16px; margin-top:56px; padding-top:12px; border-top:1px solid var(--rule); font:13px var(--mono); }
+.pager a { color:var(--fg); }
 @media (max-width:760px){
-  .wrap { grid-template-columns:1fr; }
-  aside { position:sticky; z-index:2; background:var(--paper); height:auto; border-right:0; border-bottom:1px solid var(--ink); padding:14px 16px 0; }
-  aside nav { display:flex; gap:0 16px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
-  aside h3 { display:none; }
-  aside a.it { border-left:0; border-bottom:3px solid transparent; margin:0; padding:10px 0 8px; }
-  aside a.it[aria-current] { border-bottom-color:var(--ink); background:none; }
-  main { padding:28px 16px 60px; }
-  .stat { flex-basis:45%; } .stat + .stat { border-left:0; padding-left:0; }
-  .tl li { grid-template-columns:92px 1fr; }
+  .wrap { grid-template-columns:minmax(0,1fr); }
+  aside { position:sticky; z-index:2; background:var(--bg); height:auto; border-right:0; border-bottom:1px solid var(--rule); padding:12px 16px 8px; }
+  aside nav { display:flex; gap:4px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; margin-top:8px; }
+  aside h3, aside a.it i, .me span { display:none; }
+  aside a.it { display:block; margin:0; padding:4px 8px; }
+  main { padding:24px 16px 60px; }
 }
 </style></head><body>
 <div class="wrap">
   <aside>
-    <a class="brand" href="#about">Rehan Zuberi<small>PhD · CRUK Cambridge Institute</small></a>
-    <nav id="nav" aria-label="Sections"></nav>
+    <a class="me" href="#about">Rehan Zuberi<span>ML · pathology · genomics</span></a>
+    <nav id="nav" aria-label="Pages"></nav>
   </aside>
   <main id="main" tabindex="-1"></main>
 </div>
 <script>
-// Items with draft:true only show with ?draft in the URL (local preview), never on the public page.
-const SITE = {
-  name: "Rehan Zuberi",
-  role: "Machine learning for pathology slides, reports and copy number",
-  bio: [
-    "I'm a final-year PhD student in Florian Markowetz's lab at the CRUK Cambridge Institute, University of Cambridge. I came to biology from computer science.",
-    "I build models on pathology reports, microscope slides and copy-number profiles for Barrett's oesophagus, the precursor of oesophageal cancer, and test each one on patients it never trained on."
-  ],
-  links: [
-    ["GitHub", "https://github.com/rzuberi"],
-    ["LinkedIn", "https://linkedin.com/in/rehanzuberi"],
-    ["Email", "mailto:rdaz2@cam.ac.uk"]
-  ],
-  timeline: [
-    ["2024 – 2027", "PhD, Medical Sciences", "University of Cambridge, CRUK Cambridge Institute"],
-    ["2023 – 2024", "MPhil, Computational Biology", "University of Cambridge"],
-    ["2020 – 2023", "BSc, Computer Science and AI, First", "University of Sussex"]
-  ],
-  groups: [
-    { label: "Research", items: [
-      { id: "llm-jury", title: "An LLM jury that reads pathology reports",
-        when: "PhD · 2025–26", status: "Paper in preparation",
-        deck: "Ten local language models vote on the grade in 7,149 Barrett's reports, flag their own likely mistakes, then hand the job to a model small enough to run in milliseconds.",
-        stats: [["93%", "exact grade, against my blind grading of 485 sites"], ["0.86", "AUROC for flagging its own errors"], ["0.003 s", "per report after distillation"]],
-        body: ["Report text never leaves the institute: every model runs locally. Sending the 20% most-disputed reports to a human raises accuracy from 93% to 97%.",
-               "The jury was then distilled into a 150-million-parameter clinical text model that matches it, and beats it on reports where the jurors split."],
-        links: [["Code on GitHub", "https://github.com/rzuberi/barretts-pathology-ai"]] },
-      { id: "slides-triage", title: "Using routine slides to decide when to sequence",
-        when: "PhD · 2025–26", status: "Paper in preparation",
-        deck: "The H&E slide is already taken at every biopsy. Used as a triage step, it picks which biopsies need copy-number sequencing.",
-        stats: [["45.8%", "of biopsies sequenced instead of all"], ["≤ 1.6 pts", "sensitivity lost"], ["571", "biopsies from 75 patients"]],
-        body: ["Across three cohorts, slide images alone predicted as well as slides plus copy number, other genomic or clinical data."],
-        links: [] },
-      { id: "site-labels", title: "Labelling each slide with its own biopsy site",
-        when: "PhD · 2026", status: "Thesis chapter",
-        deck: "Slide classifiers are usually trained on the worst grade in the patient's case. Using the grade of the slide's own site instead lifts accuracy.",
-        stats: [["0.82 → 0.88", "AUROC across six grades"], ["7,924", "oesophageal slides"]],
-        body: ["The site-level labels come from the LLM jury, which is what made labelling every slide possible."],
-        links: [["Thesis repo", "https://github.com/rzuberi/thesis"]] },
-      { id: "sft-vs-rl", title: "Fine-tuning versus reinforcement learning",
-        when: "PhD · 2026", status: "Done",
-        deck: "Plain supervised fine-tuning of MedGemma-4B beat GRPO reinforcement learning on the same grading task.",
-        stats: [["3.8 pts", "SFT ahead of RL"], ["93–94%", "SFT agreement with my grades"]],
-        body: ["The fine-tuned 4B model also beat the untrained MedGemma-27B, a model seven times larger (87%)."],
-        links: [] },
-      { id: "cellpose", title: "Distilling Cellpose",
-        when: "Undergraduate · 2022–23", status: "BCS Prize",
-        deck: "A smaller copy of the Cellpose cell-segmentation model, five times faster, with less memory.",
-        stats: [["5×", "faster inference"], ["Top 5", "UK computer science projects (BCS Prize)"]],
-        body: ["Done in the Cell Cycle Control Lab at the University of Sussex, alongside U-Net segmentation and a cell tracker built from intermediate features."],
-        links: [["Code on GitHub", "https://github.com/rzuberi/distillCellSegTrack"], ["Cell SCT", "https://github.com/rzuberi/cell-SCT"]] }
-    ]},
-    { label: "Projects", items: [
-      { id: "words100", title: "Words100",
-        when: "2026", status: "Live",
-        deck: "The 100 most useful words in Spanish, German and Japanese, with spaced repetition. Works offline on your phone.",
-        stats: [], body: [],
-        links: [["Open the app", "https://rzuberi.github.io/words100"], ["Code", "https://github.com/rzuberi/words100"]] },
-      { id: "handfilter", title: "HandFilter",
-        when: "2026", status: "Mac app",
-        deck: "Hold up four fingertips and a live camera filter appears inside the shape they make.",
-        stats: [], body: [], links: [] },
-      { id: "rag-guardbench", title: "RAG GuardBench",
-        when: "2026", status: "Code",
-        deck: "A compact benchmark for prompt injection and tool misuse in retrieval-augmented systems.",
-        stats: [], body: [],
-        links: [["Code", "https://github.com/rzuberi/rag-guardbench"]] }
-    ]},
-    { label: "Music", items: [
-      { id: "techno", draft: true, title: "Techno album", when: "2026", status: "In progress",
-        deck: "Composed in REAPER. Link to add.", stats: [], body: [], links: [] },
-      { id: "rally-house", draft: true, title: "Rally house", when: "2026", status: "In progress",
-        deck: "An eight-track house record. Link to add.", stats: [], body: [], links: [] }
-    ]}
-  ]
-};
+// Content. Pages are HTML strings, so tables, code blocks and figures can sit anywhere.
+// Unpublished material lives in private/draft.js (git-ignored) and loads only with ?draft.
+const SECTIONS = [
+ { label:"about", items:[{ id:"about", year:"", title:"About", html:`
+<h1>Rehan Zuberi</h1>
+<p class="meta">PhD student, Markowetz lab · CRUK Cambridge Institute, University of Cambridge</p>
+<p class="links"><a href="mailto:rdaz2@cam.ac.uk">email</a><a href="https://github.com/rzuberi">github</a><a href="https://linkedin.com/in/rehanzuberi">linkedin</a></p>
+<p>I build machine learning models for Barrett's oesophagus, the precursor of oesophageal adenocarcinoma. The inputs are H&amp;E whole-slide images, free-text pathology reports and copy-number profiles from shallow whole-genome sequencing. The question is usually the same: which patients will progress, and which test is worth running.</p>
+<p>Most of the work is evaluation. Splits are by patient, model choice is nested inside the training folds, intervals come from patient-level bootstrap, and every image model is checked against scanner, batch and slide-age confounders before I believe it.</p>
+<p>Before the PhD I did an MPhil in Computational Biology at Cambridge and a BSc in Computer Science and AI at Sussex, where I worked on cell segmentation and tracking.</p>
+<h2>papers in preparation</h2>
+<ol class="pubs plain">
+<li><b>Zuberi R</b> et al. Routine H&amp;E slides and copy number for Barrett's oesophagus surveillance. <i>In preparation.</i> <a href="#he-triage">notes</a></li>
+<li><b>Zuberi R</b> et al. Biopsy-site labels from pathology reports with a local LLM jury, distilled into a small model. <i>In preparation.</i> <a href="#llm-jury">notes</a></li>
+</ol>
+<h2>stack</h2>
+<pre>python · pytorch · scikit-learn · hugging face (transformers, trl, peft)
+pathology foundation models: UNI2-h, CONCH · openslide
+LLMs: LoRA / GRPO fine-tuning, local open-weight inference, tool-using agents
+slurm on the CRUK CI cluster · R for survival and copy-number work</pre>
+<h2>education</h2>
+<table><tbody>
+<tr><td class="n">2024–27</td><td>PhD, Medical Sciences, University of Cambridge (CRUK Cambridge Institute)</td></tr>
+<tr><td class="n">2023–24</td><td>MPhil, Computational Biology, University of Cambridge</td></tr>
+<tr><td class="n">2020–23</td><td>BSc, Computer Science and Artificial Intelligence, University of Sussex, First</td></tr>
+</tbody></table>`}]},
 
-const DRAFT = new URLSearchParams(location.search).has("draft");
+ { label:"research", items:[
+  { id:"he-triage", year:"2026", title:"H&E slides vs copy number", html:`
+<h1>Routine H&amp;E slides and copy number for Barrett's surveillance</h1>
+<p class="meta"><b>Zuberi R</b> et al. · Markowetz and Fitzgerald labs</p>
+<p class="meta">manuscript in preparation · 2026</p>
+<p>Copy-number profiles from shallow whole-genome sequencing can tell Barrett's patients who will progress to high-grade dysplasia or early cancer from those who will not, years ahead (Killcoyne et al., <i>Nat Med</i> 2020). But every biopsy has to be sequenced. An H&amp;E slide is already cut for every biopsy. This project asks how much of that signal the routine slide carries, and whether the slide can decide which endoscopies need sequencing.</p>
+<h2>setup</h2>
+<pre>cohort     Killcoyne et al. discovery cohort, retrospective case-control
+           571 samples before HGD/IMC · 75 patients (32 progressors) · 288 endoscopies
+slide  ──► 256 tiles per sample (198 µm) ──► artefact filter (glass, blur)
+       ──► frozen foundation-model embeddings ──► mean pool ──► elastic-net logistic
+CN     ──► sWGS log2 ratio ──► segments ──► copy-number model
+eval       held-out patients, 10 CV repeats, 2,000 patient-level bootstrap resamples
+           image-model choice repeated inside each training fold</pre>
+<p>A second stage pools each patient's endoscopies into a running score, sequences only when the slide is uncertain or flags the patient, and lets copy number confirm or clear the flag.</p>
+<p class="meta">Results, figures and the draft are held back until submission.</p>`},
+  { id:"llm-jury", year:"2025", title:"LLM jury for path reports", html:`
+<h1>An LLM jury that grades pathology reports</h1>
+<p class="meta">PhD · 2025–26 · paper in preparation</p>
+<p class="links"><a href="https://github.com/rzuberi/barretts-pathology-ai">code</a></p>
+<p>To train slide models you need a label for every biopsy site, and those labels sit in free-text pathology reports. Ten open-weight LLMs read 7,149 Barrett's reports and vote on the dysplasia grade of each site. Everything runs on institute hardware, so no report text leaves the building.</p>
+<pre>report ──► 10 local LLMs ──► per-site votes ──► majority grade
+                         └─► disagreement ──► human review queue
+votes  ──► distil ──► BioClinical ModernBERT (150M params) ──► 0.003 s / report</pre>
+<h2>results (485 sites graded blind by me)</h2>
+<table><thead><tr><th>measure</th><th>value</th></tr></thead><tbody>
+<tr><td>exact grade, jury</td><td class="n">93%</td></tr>
+<tr><td>dysplasia present / absent, jury</td><td class="n">99%</td></tr>
+<tr><td>disagreement as an error detector</td><td class="n">AUROC 0.86</td></tr>
+<tr><td>accuracy after reviewing the 20% most-disputed</td><td class="n">93% → 97%</td></tr>
+<tr><td>distilled model, 3 training runs</td><td class="n">93–95%</td></tr>
+<tr><td>on reports where the jury split: distilled vs jury</td><td class="n">67–84% vs 52%</td></tr>
+</tbody></table>
+<p>Accuracy figures are weighted to match the full set of reports.</p>`},
+  { id:"site-labels", year:"2026", title:"Site-level slide labels", html:`
+<h1>Labelling each slide with its own biopsy site</h1>
+<p class="meta">PhD · 2026 · thesis chapter</p>
+<p class="links"><a href="https://github.com/rzuberi/thesis">thesis repo</a></p>
+<p>Slide classifiers for Barrett's are usually trained on the worst grade anywhere in the patient's case. That label is wrong for most slides in a case with one dysplastic site. With the jury's per-site grades, each slide can carry the grade of the site it came from.</p>
+<table><thead><tr><th>label</th><th>AUROC, six grades (normal → cancer)</th></tr></thead><tbody>
+<tr><td>case maximum</td><td class="n">0.82</td></tr>
+<tr><td>own biopsy site</td><td class="n">0.88</td></tr>
+</tbody></table>
+<p class="meta">7,924 oesophageal H&amp;E slides.</p>`},
+  { id:"sft-vs-rl", year:"2026", title:"SFT vs GRPO on grading", html:`
+<h1>Supervised fine-tuning vs reinforcement learning for report grading</h1>
+<p class="meta">PhD · 2026</p>
+<p>MedGemma-4B fine-tuned on the grading task, compared with GRPO reinforcement learning on the same task. Three runs each, scored against my grades.</p>
+<table><thead><tr><th>model</th><th>agreement</th></tr></thead><tbody>
+<tr><td>MedGemma-4B, SFT</td><td class="n">93–94%</td></tr>
+<tr><td>MedGemma-4B, GRPO</td><td class="n">89–91%</td></tr>
+<tr><td>MedGemma-27B, no fine-tuning</td><td class="n">87%</td></tr>
+</tbody></table>
+<p>Plain SFT won by 3.8 points. A related agent that answers questions over a patient database by writing SQL did benefit from RL: 20% → 59% on unseen question types.</p>`},
+  { id:"cellpose", year:"2023", title:"Distilling Cellpose", html:`
+<h1>Distilling Cellpose</h1>
+<p class="meta">Undergraduate · Cell Cycle Control Lab, University of Sussex · 2022–23 · BCS Prize</p>
+<p class="links"><a href="https://github.com/rzuberi/distillCellSegTrack">code</a><a href="https://github.com/rzuberi/cell-SCT">cell-SCT</a></p>
+<p>Knowledge distillation of the Cellpose cell and nucleus segmentation model into a smaller student network: 5× faster inference with less memory. The project won the British Computer Society Prize (top five UK computer science projects).</p>
+<table><tbody>
+<tr><td>U-Net segmentation vs hand labels</td><td class="n">IoU 0.95</td></tr>
+<tr><td>tracking from intermediate features</td><td class="n">98% pairwise</td></tr>
+</tbody></table>`}
+ ]},
+
+ { label:"projects", items:[
+  { id:"words100", year:"2026", title:"Words100", html:`
+<h1>Words100</h1>
+<p class="links"><a href="https://rzuberi.github.io/words100">app</a><a href="https://github.com/rzuberi/words100">code</a></p>
+<p>The 100 most useful words in Spanish, German and Japanese, with spaced repetition. A static PWA that works offline on a phone.</p>`},
+  { id:"handfilter", year:"2026", title:"HandFilter", html:`
+<h1>HandFilter</h1>
+<p>A macOS app: hold up four fingertips and a live camera filter is drawn inside the quadrilateral they make. Hand landmarks from Apple Vision, rendering in Metal.</p>`},
+  { id:"rag-guardbench", year:"2026", title:"RAG GuardBench", html:`
+<h1>RAG GuardBench</h1>
+<p class="links"><a href="https://github.com/rzuberi/rag-guardbench">code</a></p>
+<p>A small benchmark for prompt injection and tool misuse in retrieval-augmented generation systems.</p>`}
+ ]}
+];
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const groups = SITE.groups.map(g => ({...g, items: g.items.filter(i => DRAFT || !i.draft)})).filter(g => g.items.length);
-const pages = [{id:"about", title:"About"}, ...groups.flatMap(g => g.items.map(i => ({...i, group:g.label})))];
-const btns = ls => ls.map(([l,u],k) => `<a class="btn ${k?"ghost":""}" href="${esc(u)}">${esc(l)}${u.startsWith("http")?" ↗":""}</a>`).join("");
+let pages = [];
 
-document.getElementById("nav").innerHTML =
-  `<h3>About</h3><a class="it" href="#about">Who I am</a>` +
-  groups.map(g => `<h3>${g.label}</h3>` + g.items.map(i => `<a class="it" href="#${i.id}">${esc(i.title)}</a>`).join("")).join("");
-
-const about = () => `<p class="kicker">About</p><h1>${SITE.name}</h1><p class="deck">${SITE.role}.</p>
-  ${SITE.bio.map(t => `<p>${esc(t)}</p>`).join("")}<p>${btns(SITE.links)}</p>
-  <h2>Education</h2><ul class="tl">${SITE.timeline.map(r => `<li><span>${r[0]}</span><span><b>${esc(r[1])}</b><br><span class="soft">${esc(r[2])}</span></span></li>`).join("")}</ul>`;
-
-const project = p => `${p.draft ? `<p class="draftnote">Draft: hidden on the public site.</p>` : ""}
-  <p class="kicker">${p.group} · ${p.when}<span class="tag">${esc(p.status)}</span></p>
-  <h1>${esc(p.title)}</h1><p class="deck">${esc(p.deck)}</p>
-  ${p.stats.length ? `<div class="stats">${p.stats.map(([n,l]) => `<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>` : ""}
-  ${p.body.map(t => `<p>${esc(t)}</p>`).join("")}
-  <p>${btns(p.links) || (p.group === "Research" ? `<span class="soft">Code private until the paper is out.</span>` : "")}</p>`;
-
+function build(){
+  pages = SECTIONS.flatMap(s => s.items);
+  document.getElementById("nav").innerHTML = SECTIONS.map(s =>
+    `<h3>${s.label}</h3>` + s.items.map(i => `<a class="it" href="#${i.id}"><i>${i.year}</i>${esc(i.title)}</a>`).join("")).join("");
+}
 function render(){
   const id = location.hash.slice(1) || "about";
-  const k = Math.max(0, pages.findIndex(x => x.id === id)), p = pages[k];
-  const prev = pages[k-1], next = pages[k+1];
+  const k = Math.max(0, pages.findIndex(p => p.id === id)), p = pages[k], prev = pages[k-1], next = pages[k+1];
   const main = document.getElementById("main");
-  main.innerHTML = (k ? project(p) : about()) +
-    `<nav class="pager" aria-label="Previous and next">${prev ? `<a href="#${prev.id}">← Previous<b>${esc(prev.title)}</b></a>` : "<span></span>"}
-     ${next ? `<a style="text-align:right" href="#${next.id}">Next →<b>${esc(next.title)}</b></a>` : ""}</nav>`;
-  document.title = k ? `${p.title} · ${SITE.name}` : SITE.name;
-  document.querySelectorAll("a.it").forEach(a => a.toggleAttribute("aria-current", a.hash === "#"+p.id));
+  main.innerHTML = (p.draft ? `<p class="note">draft view only: not on the public site</p>` : "") + p.html +
+    `<nav class="pager">${prev ? `<a href="#${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${esc(next.title)} →</a>` : ""}</nav>`;
+  document.title = k ? `${p.title} · Rehan Zuberi` : "Rehan Zuberi";
+  document.querySelectorAll("a.it").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + p.id));
   document.querySelector("a.it[aria-current]")?.scrollIntoView({block:"nearest", inline:"center"});
   scrollTo(0,0);
   if (location.hash) main.focus({preventScroll:true});
 }
-addEventListener("hashchange", render); render();
+function start(){ build(); render(); addEventListener("hashchange", render); }
+
+if (new URLSearchParams(location.search).has("draft")) {
+  const s = document.createElement("script");
+  s.src = "private/draft.js";
+  s.onload = () => { window.applyDraft?.(SECTIONS); start(); };
+  s.onerror = start;
+  document.head.append(s);
+} else start();
 </script>
 </body></html>
